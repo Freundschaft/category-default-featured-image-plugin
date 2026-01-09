@@ -125,6 +125,7 @@ class CDFI_Plugin {
 
         if ( $is_edit ) {
             ?>
+            <?php wp_nonce_field( 'cdfi_category_meta', 'cdfi_category_meta_nonce' ); ?>
             <tr class="form-field">
                 <th scope="row">Default featured image</th>
                 <td>
@@ -149,6 +150,7 @@ class CDFI_Plugin {
             <?php
         } else {
             ?>
+            <?php wp_nonce_field( 'cdfi_category_meta', 'cdfi_category_meta_nonce' ); ?>
             <div class="form-field">
                 <label>Default featured image</label>
                 <div class="cdfi-image-field">
@@ -175,12 +177,16 @@ class CDFI_Plugin {
             return;
         }
 
+        if ( ! isset( $_POST['cdfi_category_meta_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['cdfi_category_meta_nonce'] ) ), 'cdfi_category_meta' ) ) {
+            return;
+        }
+
         if ( isset( $_POST['cdfi_default_image_id'] ) ) {
-            update_term_meta( $term_id, self::TERM_META_IMAGE_ID, absint( $_POST['cdfi_default_image_id'] ) );
+            update_term_meta( $term_id, self::TERM_META_IMAGE_ID, absint( wp_unslash( $_POST['cdfi_default_image_id'] ) ) );
         }
 
         if ( isset( $_POST['cdfi_priority'] ) ) {
-            update_term_meta( $term_id, self::TERM_META_PRIORITY, absint( $_POST['cdfi_priority'] ) );
+            update_term_meta( $term_id, self::TERM_META_PRIORITY, absint( wp_unslash( $_POST['cdfi_priority'] ) ) );
         }
     }
 

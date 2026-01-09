@@ -2,7 +2,7 @@
 Contributors: Qiong Wu
 Tags: featured image, fallback, categories, thumbnail
 Requires at least: 5.5
-Tested up to: 6.5
+Tested up to: 6.9
 Requires PHP: 7.4
 Stable tag: 1.0.0
 License: GPL-3.0-or-later
